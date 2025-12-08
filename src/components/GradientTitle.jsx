@@ -7,7 +7,8 @@ export default function GradientTitle({
   startColor = '#F6C38B',
   endColor = '#2E2D2B',
 }) {
-  const baseText = useTranslate(text) ? useTranslate(text) : text
+  const translated = useTranslate(text)
+  const baseText = translated || text
   const chars = Array.from(baseText)
 
   // утиліта для конвертації hex → rgb
@@ -21,14 +22,11 @@ export default function GradientTitle({
     }
   }
 
-  // інтерполяція кольору між start і end
-  const lerpColor = (a, b, t) => {
-    return {
-      r: Math.round(a.r + (b.r - a.r) * t),
-      g: Math.round(a.g + (b.g - a.g) * t),
-      b: Math.round(a.b + (b.b - a.b) * t),
-    }
-  }
+  const lerpColor = (a, b, t) => ({
+    r: Math.round(a.r + (b.r - a.r) * t),
+    g: Math.round(a.g + (b.g - a.g) * t),
+    b: Math.round(a.b + (b.b - a.b) * t),
+  })
 
   const startRGB = hexToRgb(startColor)
   const endRGB = hexToRgb(endColor)
@@ -68,10 +66,7 @@ export default function GradientTitle({
           <span
             key={i}
             style={{
-              background: `rgb(${r}, ${g}, ${b})`,
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
+              color: `rgb(${r}, ${g}, ${b})`,
               display: 'inline-block',
             }}
           >
