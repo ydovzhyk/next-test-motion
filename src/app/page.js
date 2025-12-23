@@ -7,6 +7,8 @@ import Header from '@/components/Header'
 import GradientTitle from '@/components/GradientTitle'
 import ImageCompareSlider from '@/components/ImageCompareSlider'
 import UnderlinedHeading from '../components/UnderlinedHeading'
+import StickySplitSection from '@/components/StickySplitSection'
+import WhileInView from '@/components/WhileInView'
 
 export default function Home() {
   return (
@@ -37,6 +39,12 @@ export default function Home() {
             text="Experience the Difference"
             underlineIndex={2}
           />
+        </div>
+        <div className={'w-full flex justify-center items-center my-6'}>
+          <WhileInView imageSrc="/images/skater-2.png" />
+        </div>
+        <div className={'w-full flex justify-center items-center my-6'}>
+          <StickySplitSection allowReverse={false} imageSrc="/images/skater-1.png" />
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row"></div>
       </main>
